@@ -264,14 +264,14 @@ dependencies = [
 
 [[package]]
 name = "uuid_to_pokemon"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "uuid",
 ]
 
 [[package]]
 name = "uuid_to_pokemon_cli"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "clap",
  "uuid",

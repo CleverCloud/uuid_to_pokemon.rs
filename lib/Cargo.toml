@@ -1,6 +1,6 @@
 [package]
 name = "uuid_to_pokemon"
-version = "0.4.0"
+version = "0.4.1"
 authors = ["Julien Durillon <julien.durillon@clever-cloud.com>"]
 documentation = "https://docs.rs/uuid_to_pokemon"
 repository.workspace = true
