@@ -1,18 +1,28 @@
 [package]
 name = "uuid_to_pokemon"
-version = "0.3.1"
-authors = ["Julien Durillon <julien.durillon@clever-cloud.com"]
+version = "0.4.0"
+authors = ["Julien Durillon <julien.durillon@clever-cloud.com>"]
 documentation = "https://docs.rs/uuid_to_pokemon"
-repository = "https://github.com/CleverCloud/uuid_to_pokemon.rs"
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
 description = "Translates a UUID to a qualified pokemon name."
-license = "MIT"
+readme = "../README.md"
+keywords = ["uuid", "pokemon", "naming"]
+categories = ["development-tools"]
+
+[features]
+# Enables the nightly-only benchmarks. The `test` crate is unstable, so the
+# benchmarks are only compiled when this feature is explicitly turned on.
+bench = []
+
+[[bench]]
+name = "benches"
+required-features = ["bench"]
 
 [dependencies]
-uuid = "^0.8"
+uuid = "1"
 
 [dev-dependencies]
-uuid = {version = "^0.8", features = ["v4"]}
-
-[badges]
-travis-ci = { repository = "CleverCloud/uuid_to_pokemon.rs" }
-appveyor  = { repository = "Keruspe/uuid_to_pokemon.rs" }
+uuid = { version = "1", features = ["v4"] }

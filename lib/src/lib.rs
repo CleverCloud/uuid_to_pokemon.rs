@@ -5,42 +5,35 @@
 //! consider it an issue since context (like owner of object) will help dedup the search.
 //!
 //! ## Examples
-//! ```rust
-//! extern crate uuid;
-//! extern crate uuid_to_pokemon;
-//!
+//! ```
 //! use uuid::Uuid;
 //! use uuid_to_pokemon::uuid_to_pokemon;
 //! use std::fmt::Write; // needed for write!
 //!
-//! fn main() {
-//!     let my_uuid = Uuid::nil();
-//!     let result = uuid_to_pokemon(my_uuid);
+//! let my_uuid = Uuid::nil();
+//! let result = uuid_to_pokemon(my_uuid);
 //!
-//!     // format it:
-//!     let s = format!("`{}` as pokemon: `{}`", my_uuid, result);
-//!     assert_eq!(s, "`00000000-0000-0000-0000-000000000000` as pokemon: `Busy bulbasaur`");
+//! // format it:
+//! let s = format!("`{}` as pokemon: `{}`", my_uuid, result);
+//! assert_eq!(s, "`00000000-0000-0000-0000-000000000000` as pokemon: `Busy bulbasaur`");
 //!
-//!     // write it into an existing String:
-//!     let mut s = "foo bar - ".to_string();
-//!     write!(s, "pokemon: `{}`", result).unwrap();
-//!     assert_eq!(s, "foo bar - pokemon: `Busy bulbasaur`");
+//! // write it into an existing String:
+//! let mut s = "foo bar - ".to_string();
+//! write!(s, "pokemon: `{}`", result).unwrap();
+//! assert_eq!(s, "foo bar - pokemon: `Busy bulbasaur`");
 //!
-//!     // if you need a simple String, use the to_string function:
-//!     let s = result.to_string();
-//!     assert_eq!(s, "Busy bulbasaur");
-//! }
+//! // if you need a simple String, use the to_string function:
+//! let s = result.to_string();
+//! assert_eq!(s, "Busy bulbasaur");
 //! ```
-
-extern crate uuid;
 
 mod pokemons;
 
+use crate::pokemons::{ADJECTIVES, POKEMONS};
 use std::fmt;
 use uuid::Uuid;
-use pokemons::{POKEMONS, ADJECTIVES};
 
-/// Represents the result of [uuid_to_pokemon](fn.uuid_to_pokemon.html).
+/// Represents the result of [uuid_to_pokemon].
 #[derive(Copy, Clone, Hash, PartialEq, Eq, Debug)]
 pub struct PokemonUuid {
     adj: &'static str,
@@ -54,7 +47,7 @@ impl From<Uuid> for PokemonUuid {
 }
 
 impl fmt::Display for PokemonUuid {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "{} {}", self.adj, self.pok)
     }
 }
