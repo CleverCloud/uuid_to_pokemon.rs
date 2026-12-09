@@ -1,10 +1,17 @@
 [package]
 name = "uuid_to_pokemon_cli"
-version = "0.3.1"
+version = "0.4.0"
 authors = ["Clement Delafargue <clement@delafargue.name>"]
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Command line tool translating UUIDs to qualified pokemon names."
+readme = "../README.md"
+keywords = ["uuid", "pokemon", "naming", "cli"]
+categories = ["command-line-utilities"]
 
 [dependencies]
-uuid_to_pokemon = { version = "^0.3", path = "../lib" }
-uuid = { version = "^0.8", features = ["v4"] }
-structopt = "0.2"
-structopt-derive = "0.2"
+uuid_to_pokemon = { version = "^0.4", path = "../lib" }
+uuid = { version = "1", features = ["v4"] }
+clap = { version = "4", features = ["derive"] }

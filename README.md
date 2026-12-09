@@ -1,9 +1,8 @@
 # UUID to POKéMON
 
-[![Build Status](https://travis-ci.org/CleverCloud/uuid_to_pokemon.rs.svg?branch=master)](https://travis-ci.org/CleverCloud/uuid_to_pokemon.rs)
-[![Build status](https://ci.appveyor.com/api/projects/status/wkquvy5qw2sy3lmc?svg=true)](https://ci.appveyor.com/project/Keruspe/uuid-to-pokemon-rs)
-[![Coverage Status](https://coveralls.io/repos/github/CleverCloud/uuid_to_pokemon.rs/badge.svg?branch=master)](https://coveralls.io/github/CleverCloud/uuid_to_pokemon.rs?branch=master)
-[Documentation](https://docs.rs/uuid_to_pokemon)
+[![Crates.io](https://img.shields.io/crates/v/uuid_to_pokemon.svg)](https://crates.io/crates/uuid_to_pokemon)
+[![Documentation](https://docs.rs/uuid_to_pokemon/badge.svg)](https://docs.rs/uuid_to_pokemon)
+[![CI](https://github.com/CleverCloud/uuid_to_pokemon.rs/actions/workflows/ci.yml/badge.svg)](https://github.com/CleverCloud/uuid_to_pokemon.rs/actions/workflows/ci.yml)
 
 This simple crate allows you to translate a UUID to a pokémon name.
 
@@ -16,14 +15,40 @@ consider it an issue since context (like owner of object) will help dedup the se
 ## Usage
 
 ```rust
-extern crate uuid;
-extern crate uuid_to_pokemon;
-
 use uuid::Uuid;
 use uuid_to_pokemon::uuid_to_pokemon;
 
 fn main() {
-   let u = Uuid::new_v4();
-   println!("{}", uuid_to_pokemon(u)); // e.g. "Careless pidgeotto"
+    let u = Uuid::new_v4();
+    println!("{}", uuid_to_pokemon(u)); // e.g. "Careless pidgeotto"
 }
+```
+
+## Command line
+
+The workspace also ships a small CLI:
+
+```console
+$ cargo run --bin uuid-to-pokemon -- 43654e77-0aa4-4551-b545-b0ec6f895f53
+43654e77-0aa4-4551-b545-b0ec6f895f53	Amusing furret
+```
+
+Run it without any argument to get a random UUID translated:
+
+```console
+$ cargo run --bin uuid-to-pokemon
+e5b4b0d2-1f5f-4a8e-9c3d-6b7a8e9f0a1b	Cheerful jumpluff
+```
+
+## Minimum Supported Rust Version
+
+Rust 1.89. The library edition is 2021.
+
+## Benchmarks
+
+The benchmarks rely on the unstable `test` crate, so they are only compiled when the
+`bench` feature is enabled, and they need a nightly toolchain:
+
+```console
+$ cargo +nightly bench --package uuid_to_pokemon --features bench
 ```

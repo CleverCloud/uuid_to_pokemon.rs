@@ -1,11 +1,10 @@
-#![feature(test)]
+#![cfg_attr(feature = "bench", feature(test))]
 
+// The `test` crate is not part of the extern prelude, it has to be linked explicitly.
 extern crate test;
-extern crate uuid;
-extern crate uuid_to_pokemon;
 
-use test::{Bencher, black_box};
 use std::fmt::Write;
+use test::{black_box, Bencher};
 use uuid::Uuid;
 use uuid_to_pokemon::uuid_to_pokemon;
 

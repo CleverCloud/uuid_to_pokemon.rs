@@ -1,4 +1,4 @@
-pub const POKEMONS: &'static [&'static str] = &[
+pub const POKEMONS: &[&str] = &[
     "bulbasaur",
     "ivysaur",
     "venusaur",
@@ -812,7 +812,7 @@ pub const POKEMONS: &'static [&'static str] = &[
     "beedrill-mega",
 ];
 
-pub const ADJECTIVES: &'static [&'static str] = &[
+pub const ADJECTIVES: &[&str] = &[
     "Busy",
     "Careless",
     "Clumsy",
