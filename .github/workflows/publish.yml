@@ -11,6 +11,7 @@ permissions:
 jobs:
   publish:
     name: publish to crates.io
+    environment: crates.io
     runs-on: ubuntu-latest
     permissions:
       contents: read
