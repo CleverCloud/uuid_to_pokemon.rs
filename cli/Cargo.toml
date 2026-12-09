@@ -1,6 +1,6 @@
 [package]
 name = "uuid_to_pokemon_cli"
-version = "0.4.0"
+version = "0.4.1"
 authors = ["Clement Delafargue <clement@delafargue.name>"]
 repository.workspace = true
 edition.workspace = true
